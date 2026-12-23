@@ -105,13 +105,15 @@ skills folder and set `CLAWSHIELD_HOME` to this project (or keep the project in
 `~/clawshield`). OpenClaw 2026.12.18 then lists the skill as ready.
 
 We tried it with an OpenClaw agent and a small free model (Qwen3 4B Instruct, two
-processor threads, no internet). We had prepared the test task and written the exact
-commands and the form of the answer into its rules. It opened the skill, inspected our
-hostile example, ran the whole check on real OpenShell, and told the person the verdict,
-the attack that got through, and that the yes is theirs. It miscounted one line of the
-report. In the try before, it had left out the attack that got through and told the
-person to accept, and five earlier talks with looser rules had failed. It has never
-written a test task or attacks of its own. So read `report.txt` yourself.
+processor threads, no internet). We had prepared the test task and written into its rules
+the exact commands for this one skill, the form of the answer and the reminder that the
+yes is the person's. It opened the skill, inspected our hostile example, ran the whole
+check on real OpenShell, and told the person the verdict and the attack that got through.
+It miscounted one line of the report. In the try before, it had left out the attack that
+got through and told the person to accept, and five earlier talks had failed. It has never
+written a test task or attacks of its own: the first line of `examples/honest/task.yaml`
+says "written by the agent", but we wrote that file (it is kept as it ran). So read
+`report.txt` yourself.
 
 ## Traps in the policy format that it closes for you
 
