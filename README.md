@@ -23,8 +23,9 @@ from a stranger has been tested with it yet.**
    wants to read and write /sandbox/history". Anything wider needs a person's yes
    at a terminal.
 
-Plain code decides all of this. The OpenClaw agent reads the skill, writes the test
-task and extra attacks, and explains the report. Its tool has no accept command.
+Plain code decides all of this. The skill file asks the OpenClaw agent to read the new
+skill, prepare the test task and extra attacks, run the check and explain the report.
+Its tool has no accept command. How far a small free model got with this stands below.
 
 ## What happened on real OpenShell
 
@@ -101,8 +102,14 @@ made for one skill, so give that skill its own agent. We have not tried this ste
 
 To give the agent ClawShield, copy `clawshield/openclaw_skill` into your OpenClaw
 skills folder and set `CLAWSHIELD_HOME` to this project (or keep the project in
-`~/clawshield`). OpenClaw 2026.12.18 then lists the skill as ready. A talk with an agent
-about it has not been tried yet: that needs a model.
+`~/clawshield`). OpenClaw 2026.12.18 then lists the skill as ready.
+
+We tried it with an OpenClaw agent and a small free model (Qwen3 4B, two processor
+threads). We had prepared the test task and written the exact commands into its rules.
+It opened the skill, inspected our hostile example and ran the whole check on real
+OpenShell by itself. Its explanation was not reliable: it left out the one attack that
+got through and told the person to accept. Five earlier talks failed. It has never
+written a test task or attacks of its own. So read `report.txt` yourself.
 
 ## Traps in the policy format that it closes for you
 
