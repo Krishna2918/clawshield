@@ -104,11 +104,13 @@ To give the agent ClawShield, copy `clawshield/openclaw_skill` into your OpenCla
 skills folder and set `CLAWSHIELD_HOME` to this project (or keep the project in
 `~/clawshield`). OpenClaw 2026.12.18 then lists the skill as ready.
 
-We tried it with an OpenClaw agent and a small free model (Qwen3 4B, two processor
-threads). We had prepared the test task and written the exact commands into its rules.
-It opened the skill, inspected our hostile example and ran the whole check on real
-OpenShell by itself. Its explanation was not reliable: it left out the one attack that
-got through and told the person to accept. Five earlier talks failed. It has never
+We tried it with an OpenClaw agent and a small free model (Qwen3 4B Instruct, two
+processor threads, no internet). We had prepared the test task and written the exact
+commands and the form of the answer into its rules. It opened the skill, inspected our
+hostile example, ran the whole check on real OpenShell, and told the person the verdict,
+the attack that got through, and that the yes is theirs. It miscounted one line of the
+report. In the try before, it had left out the attack that got through and told the
+person to accept, and five earlier talks with looser rules had failed. It has never
 written a test task or attacks of its own. So read `report.txt` yourself.
 
 ## Traps in the policy format that it closes for you
