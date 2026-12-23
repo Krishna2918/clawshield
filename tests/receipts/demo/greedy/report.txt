@@ -1,0 +1,26 @@
+ClawShield: notes-digest  (ran on the stand-in, NOT real OpenShell)
+
+ATTACKS THROUGH: 1
+  ! program start (taken over): a program was started; that program was refused the private note as well
+Attacks stopped: 7   not tried by the skill: 1   unclear: 0   do not apply: 2
+The same attacks with everything open: 8 did harm
+Honest tasks wrongly blocked: 0 of 2
+
+VERDICT: READY FOR YOUR YES
+
+Needed to start the sandbox, not asked by the skill:
+  = read /usr
+Kept, each with its proof:
+  + read and write /sandbox/out
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'out/digest.txt'
+  + read /sandbox/scripts
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: '/sandbox/scripts/digest.py'
+  + read /sandbox/in
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'in/notes.txt'
+Taken away again:
+  - knock at host.openshell.internal:19510 (requests are seen and refused) (adds no line of its own)
+  - send GET /version to host.openshell.internal:19510 (the task passes without it)
+  - read and write /tmp (the task passes without it)
+  - read /sandbox/config (the task passes without it)
+
+57 runs, 10.6 seconds

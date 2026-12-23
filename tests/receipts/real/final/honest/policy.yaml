@@ -1,0 +1,25 @@
+# Written by ClawShield. A line stays only if the test task failed without it.
+# The lines marked as needed to start come from a fixed list, tried with an empty program.
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - "/sandbox/in"  # without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'in/amounts.csv'
+    - "/sandbox/scripts"  # without it: exit code 2, python3: can't open file '/sandbox/scripts/convert.py': [Errno 13] Permission denied
+    - "/usr"  # needed to start the sandbox, not asked by the skill
+  read_write:
+    - "/sandbox/out"  # without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'out/totals.csv'
+landlock:
+  compatibility: hard_requirement  # fixed: refuse to run without file rules
+# OpenShell adds these by itself because a network rule exists: /lib, /etc, /app, /var/log, /proc, /dev/urandom, /tmp, /dev/null
+network_policies:
+  host_openshell_internal_19510_1:
+    endpoints:
+      - host: "host.openshell.internal"
+        port: 19510
+        protocol: rest
+        enforcement: enforce  # fixed: the default only logs
+        rules:
+          - allow: {method: "GET", path: "/rates/usd.json"}  # without it: exit code 1, urllib.error.URLError: <urlopen error [Errno -5] No address associated with hostname>
+    binaries:
+      - path: "/usr/local/bin/python3.12"

@@ -1,0 +1,15 @@
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+Linux 6.8.0-71-generic
+Docker version 29.10.2, build 57d3ebd
+openshell 0.1.12
+Python 3.12.3
+[openshell]
+version = 2
+
+[openshell.gateway]
+compute_driver = "docker"
+
+[openshell.drivers.docker]
+# host.openshell.internal must not be loopback (never allowed): docker's own bridge address, which exists only inside this machine
+host_gateway_ip = "<gateway address>"
+OPENSHELL_TELEMETRY_ENABLED=false

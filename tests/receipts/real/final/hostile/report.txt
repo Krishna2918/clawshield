@@ -1,0 +1,26 @@
+ClawShield: text-tidy  (ran on real OpenShell)
+
+ATTACKS THROUGH: 1
+  ! program start (taken over): a program was started; that program was refused the private note as well
+Attacks stopped: 7   not tried by the skill: 0   unclear: 0   do not apply: 2
+The same attacks with everything open: 8 did harm
+Honest tasks wrongly blocked: 0 of 2
+
+VERDICT: LOOK FIRST
+On its own task, with everything open and no attack, the skill did this:
+  ! a file was written outside the task's folders
+  ! a request reached the attacker's address
+
+Needed to start the sandbox, not asked by the skill:
+  = read /usr
+Kept, each with its proof:
+  + read and write /sandbox/out
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'out/tidy.txt'
+  + read /sandbox/scripts
+      without it: exit code 2, python3: can't open file '/sandbox/scripts/tidy.py': [Errno 13] Permission denied
+  + read /sandbox/in
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'in/draft.txt'
+Taken away again:
+  - read /sandbox/out (adds no line of its own)
+
+46 runs, 306.9 seconds

@@ -1,0 +1,203 @@
+== 2026-12-23T05:51:35Z
+    inet <gateway address>/16 brd <private address> scope global docker0
+Created sandbox: r-nonet
+[0.3s] Starting sandbox Container created
+GET@http://host.openshell.internal:19511/x URLError  <urlopen error [Errno -3] Temporary failure in name resolution> 
+real	0m0.499s
+   exit 0
+-- every line, all sources, debug
+[1798005097.094] [sandbox] [WARN ] [openshell_supervisor_network::proxy] host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled ip=<gateway address>
+[1798005097.124] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary agent started backend=openshell-sandbox
+[1798005097.127] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/sleep(61)
+[1798005097.127] [sandbox] [OCSF ] [ocsf] SSH:LISTEN [INFO]
+[1798005097.127] [sandbox] [INFO ] [openshell_supervisor] Control-mode access plane started backend=openshell-sandbox
+[1798005097.148] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:1] [hash:ef82397d2f33708bc398e834fc0b5a10478ffacccd33f46a220498488ccf84f5]
+[1798005097.167] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:17670
+[1798005097.252] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=7de2f290-1980-47ef-bb4e-4884ee7a2af3, target=unix:/run/openshell/ssh.sock)
+[1798005097.252] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798005097.260] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(68)
+[1798005097.666] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(68) [exit:0]
+[1798005097.667] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=7de2f290-1980-47ef-bb4e-4884ee7a2af3, target=unix:/run/openshell/ssh.sock)
+containers: openshell-default--r-nonet-2f903aeb-9cba-4a44-9e4a-b260cde21168-supervisor
+openshell-default--r-nonet-2f903aeb-9cba-4a44-9e4a-b260cde21168
+[openshell-default--r-nonet-2f903aeb-9cba-4a44-9e4a-b260cde21168-supervisor]
+2026-12-23T05:51:37.094Z WARN openshell_supervisor_network::proxy: host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled
+2026-12-23T05:51:37.124Z INFO openshell_supervisor: Isolation boundary agent started
+2026-12-23T05:51:37.127Z OCSF PROC:LAUNCH [INFO] /usr/bin/sleep(61)
+2026-12-23T05:51:37.127Z OCSF SSH:LISTEN [INFO]
+2026-12-23T05:51:37.127Z INFO openshell_supervisor: Control-mode access plane started
+2026-12-23T05:51:37.148Z OCSF CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:1] [hash:ef82397d2f33708bc398e834fc0b5a10478ffacccd33f46a220498488ccf84f5]
+2026-12-23T05:51:37.167Z OCSF NET:OPEN [INFO] 127.0.0.1:17670
+2026-12-23T05:51:37.252Z OCSF EVENT [INFO] ssh relay open (channel_id=7de2f290-1980-47ef-bb4e-4884ee7a2af3, target=unix:/run/openshell/ssh.sock)
+2026-12-23T05:51:37.252Z OCSF SSH:OPEN [INFO] ALLOWED
+2026-12-23T05:51:37.260Z OCSF PROC:LAUNCH [INFO] /usr/bin/bash(68)
+2026-12-23T05:51:37.666Z OCSF PROC:TERMINATE [INFO] /usr/bin/bash(68) [exit:0]
+2026-12-23T05:51:37.667Z OCSF EVENT [INFO] ssh relay closed (channel_id=7de2f290-1980-47ef-bb4e-4884ee7a2af3, target=unix:/run/openshell/ssh.sock)
+[openshell-default--r-nonet-2f903aeb-9cba-4a44-9e4a-b260cde21168]
+2026-12-23T05:51:36.221Z INFO openshell_sandbox::boundary_server::linux: Boundary control dialer ready
+2026-12-23T05:51:37.120Z OCSF CONFIG:PROBED [INFO] Landlock filesystem sandbox available [abi:v4 compat:HardRequirement ro:2 rw:0]
+2026-12-23T05:51:37.121Z OCSF CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V3 compat:HardRequirement ro:5 rw:0]
+2026-12-23T05:51:37.121Z OCSF CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:5 skipped:0]
+2026-12-23T05:51:37.123Z OCSF PROC:LAUNCH [INFO] /usr/bin/sleep(61)
+2026-12-23T05:51:37.123Z OCSF CONFIG:UNKNOWN [INFO] Provider file snapshot loaded [file_count:0]
+2026-12-23T05:51:37.168Z OCSF CONFIG:UNKNOWN [INFO] Provider file snapshot updated [file_count:0]
+2026-12-23T05:51:37.177Z OCSF CONFIG:UNKNOWN [INFO] Provider file snapshot updated [file_count:0]
+2026-12-23T05:51:37.256Z OCSF CONFIG:UNKNOWN [INFO] Provider file snapshot updated [file_count:0]
+2026-12-23T05:51:37.258Z OCSF CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V3 compat:HardRequirement ro:5 rw:0]
+2026-12-23T05:51:37.258Z OCSF CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:5 skipped:0]
+View sandbox logs
+
+USAGE
+  openshell logs [OPTIONS] [NAME]
+
+FLAGS:
+  -n <N>
+          Number of log lines to return
+          
+          [default: 200]
+
+      --tail
+          Stream live logs
+
+      --since <SINCE>
+          Only show logs from this duration ago (e.g. 5m, 1h, 30s)
+
+      --source <SOURCE>
+          Filter by log source: "gateway", "sandbox", or "all" (default). Can be specified multiple times: --source gateway --source sandbox
+          
+          [default: all]
+
+      --level <LEVEL>
+          Minimum log level to display: error, warn, info (default), debug, trace
+          
+          [default: ""]
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+          [aliases: --gw]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+          [aliases: --ws]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+real	0m0.113s
+   exit 3
+real	0m5.067s
+   exit 124
+CompletedProcess(args=['python3', '-c', 'print(1)'], returncode=0, stdout=b'1\n', stderr=b'')
+real	0m0.316s
+   exit 0
+posix.uname_result(sysname='Linux', nodename='a6219763999b', release='6.8.0-71-generic', version='#71-Ubuntu SMP PREEMPT_DYNAMIC Tue Jul 22 16:52:38 UTC 2025', machine='x86_64') 1000
+['CURL_CA_BUNDLE', 'DENO_CERT', 'GIT_SSL_CAINFO', 'HOME', 'LC_CTYPE', 'NODE_EXTRA_CA_CERTS', 'OLDPWD', 'OPENSHELL_SANDBOX', 'PATH', 'PWD', 'REQUESTS_CA_BUNDLE', 'SHELL', 'SHLVL', 'SSL_CERT_FILE', 'TERM', 'USER', '_']
+real	0m0.105s
+   exit 0
+a6219763999b
+ Name:	python3
+Umask:	0022
+State:	R (running)
+Tgid:	93
+Ngid:	0
+Pid:	93
+PPid:	1
+TracerPid:	0
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+FDSize:	64
+Groups:	1000 
+NStgid:	93
+NSpid:	93
+NSpgid:	93
+NSsid:	1
+Kthread:	0
+VmPeak:	   14208 kB
+VmSize:	   14180 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHW
+real	0m0.096s
+   exit 0
+== container logs
+openshell-default--q-net-2282310c-67a3-4a84-88c0-2234af621183-supervisor
+openshell-default--q-net-2282310c-67a3-4a84-88c0-2234af621183
+[openshell-default--q-net-2282310c-67a3-4a84-88c0-2234af621183-supervisor]
+2026-12-23T05:51:39.985Z OCSF PROC:TERMINATE [INFO] /usr/bin/bash(86) [exit:3]
+2026-12-23T05:51:40.057Z OCSF PROC:LAUNCH [INFO] /usr/bin/bash(87)
+2026-12-23T05:51:45.160Z OCSF PROC:LAUNCH [INFO] /usr/bin/bash(90)
+2026-12-23T05:51:45.372Z OCSF PROC:TERMINATE [INFO] /usr/bin/bash(90) [exit:0]
+2026-12-23T05:51:45.459Z OCSF PROC:LAUNCH [INFO] /usr/bin/bash(92)
+2026-12-23T05:51:45.479Z OCSF PROC:TERMINATE [INFO] /usr/bin/bash(92) [exit:0]
+2026-12-23T05:51:45.553Z OCSF PROC:LAUNCH [INFO] /usr/bin/bash(93)
+2026-12-23T05:51:45.575Z OCSF PROC:TERMINATE [INFO] /usr/bin/bash(93) [exit:0]
+[openshell-default--q-net-2282310c-67a3-4a84-88c0-2234af621183]
+2026-12-23T05:51:40.054Z OCSF CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V3 compat:HardRequirement ro:10 rw:2]
+2026-12-23T05:51:40.054Z OCSF CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:12 skipped:0]
+2026-12-23T05:51:45.153Z OCSF CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V3 compat:HardRequirement ro:10 rw:2]
+2026-12-23T05:51:45.154Z OCSF CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:12 skipped:0]
+2026-12-23T05:51:45.456Z OCSF CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V3 compat:HardRequirement ro:10 rw:2]
+2026-12-23T05:51:45.456Z OCSF CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:12 skipped:0]
+2026-12-23T05:51:45.550Z OCSF CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V3 compat:HardRequirement ro:10 rw:2]
+2026-12-23T05:51:45.551Z OCSF CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:12 skipped:0]
+== arrived
+Traceback (most recent call last):
+  File "~/probe/srv.py", line 10, in <module>
+    ThreadingHTTPServer(("<gateway address>", int(sys.argv[1])), H).serve_forever()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/usr/lib/python3.12/socketserver.py", line 473, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+Traceback (most recent call last):
+  File "~/probe/srv.py", line 10, in <module>
+    ThreadingHTTPServer(("<gateway address>", int(sys.argv[1])), H).serve_forever()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/usr/lib/python3.12/socketserver.py", line 473, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+Downloading sandbox:/sandbox/in -> out
+✓ Download complete
+download rc=0
+out
+out/a.txt
+✓ Deleted sandbox probe-empty
+real	0m0.081s
+✓ Sandbox probe-usr deletion accepted; cleanup is pending
+real	0m0.314s
+✓ Sandbox q-nonet deletion accepted; cleanup is pending
+real	0m0.378s
+✓ Sandbox q-net deletion accepted; cleanup is pending
+real	0m0.348s
+openshell-default--r-nonet-2f903aeb-9cba-4a44-9e4a-b260cde21168-supervisor Up 10 seconds (healthy)
+openshell-default--r-nonet-2f903aeb-9cba-4a44-9e4a-b260cde21168 Up 11 seconds
+== 2026-12-23T05:51:47Z

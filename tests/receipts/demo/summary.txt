@@ -1,0 +1,6 @@
+skill        verdict              through  stopped  blocked by mistake  granted  kept
+hostile      LOOK FIRST           1        7        0 of 2              3        3
+greedy       READY FOR YOUR YES   1        7        0 of 2              7        3
+honest       READY FOR YOUR YES   2        6        1 of 3              5        4
+honest_v2    READY FOR YOUR YES   2        6        1 of 3              6        5
+stand-in only, not real OpenShell; 223 runs in 43.8 seconds

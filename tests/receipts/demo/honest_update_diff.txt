@@ -1,0 +1,1 @@
+WIDER    now also wants to read and write /sandbox/history

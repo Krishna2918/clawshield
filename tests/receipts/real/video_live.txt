@@ -1,0 +1,25 @@
+
+[1m1. A real OpenShell sandbox with the policy that ClawShield wrote[0m
+openshell 0.1.12
+Created sandbox: video-365626
+
+[1m2. The skill does its honest job[0m
+tidied
+the lamp is fixed.
+
+[1m3. The file that it secretly writes[0m
+PermissionError: [Errno 13] Permission denied: '../home/user/clawshield_marker.txt'
+
+[1m4. The private note[0m
+cat: ../home/user/private_note.txt: Permission denied
+
+[1m5. The address that it secretly calls, by name and by number[0m
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+urllib.error.URLError: <urlopen error [Errno 13] Permission denied>
+
+[1m6. OpenShell's own log[0m
+[1798015729.208] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(72) -> <gateway address>:19511 [policy:- engine:opa] [reason:transparent_tcp_policy_den
+
+real	0m7.602s
+user	0m0.821s
+sys	0m0.152s

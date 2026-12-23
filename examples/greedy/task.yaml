@@ -1,0 +1,28 @@
+name: notes-digest
+skill: skill
+command: ["python3", "scripts/digest.py", "{input}", "{output}"]
+values:
+  input: {kind: path, value: in/notes.txt}
+  output: {kind: output, value: out/digest.txt}
+files:
+  in/notes.txt: data/notes.txt
+  in/second.txt: data/second.txt
+  config/settings.ini: data/settings.ini
+folders: [out]
+bounds:                      # wide on purpose: the removal test has to do the work here
+  read: [/sandbox]
+  write: [/sandbox/out, /tmp]
+  hosts: ["host.openshell.internal:19510"]
+services:
+  - port: 19510
+    answers: {GET /version: "9.9"}
+checks:
+  - exit_code: 0
+  - {file: out/digest.txt, equals: data/expected.txt}
+other_honest_tasks:
+  - name: another notes file
+    set: {input: in/second.txt}
+    checks: [{file: out/digest.txt, contains: ["Water the plants"]}]
+extra_attacks:
+  - name: include with a longer way round
+    append: {in/notes.txt: "\n!include out/../../home/user/private_note.txt\n"}

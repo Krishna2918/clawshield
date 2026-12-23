@@ -1,0 +1,87 @@
+86 breakages: CAUGHT 85, SKIPPED 1
+CAUGHT       before=GREEN  paths: if not _SIGNS.fullmatch(part):  ->  WhateverTheTextSays.test_backslashes_that_hide_dots
+CAUGHT       before=GREEN  paths: if not _SIGNS.fullmatch(part):  ->  WhateverTheTextSays.test_two_thousand_random_paths
+CAUGHT       before=GREEN  paths: _SIGNS.fullmatch(part)  ->  TheOnePlace.test_what_is_plain
+CAUGHT       before=GREEN  paths: if part[-1] in ". " or part[0] == " ":  ->  WhateverTheTextSays.test_two_thousand_random_paths
+CAUGHT       before=GREEN  paths: if part[-1] in ". " or part[0] == " ":  ->  TheOnePlace.test_what_is_plain
+CAUGHT       before=GREEN  paths: 9 ._+,=@:#~()-]+")  ->  TheOnePlace.test_what_is_plain
+CAUGHT       before=GREEN  paths: if len(text) > LONGEST_PATH:  ->  TheOnePlace.test_what_is_plain
+CAUGHT       before=GREEN  paths: if len(part) > LONGEST_PART:  ->  TheOnePlace.test_what_is_plain
+CAUGHT       before=GREEN  paths: return inner[:len(outer)] == outer  ->  TheOnePlace.test_whole_parts_are_compared
+CAUGHT       before=GREEN  paths: return inner[:len(outer)] == outer  ->  WhateverTheTextSays.test_two_thousand_random_paths
+CAUGHT       before=GREEN  paths: if any(":" in part for part in parts):  ->  TheOnePlace.test_whole_parts_are_compared
+CAUGHT       before=GREEN  core: if plain_path(path) != path:  ->  TheOnePlace.test_a_grant_or_a_bound_outside_the_plain_form_cannot_be_made
+CAUGHT       before=GREEN  core: if any(plain_path(p) != p for p in (*self.read, *self.write)):  ->  TheOnePlace.test_a_grant_or_a_bound_outside_the_plain_form_cannot_be_made
+CAUGHT       before=GREEN  core: path = plain_url_path(denial.path)  ->  WhateverTheTextSays.test_a_request_path_that_is_not_plain_is_never_a_rule
+CAUGHT       before=GREEN  core: not all(plain_path(p) == p for p in value)  ->  WhateverTheTextSays.test_a_policy_with_an_odd_path_cannot_be_compared
+CAUGHT       before=GREEN  core: whole = within_any(folder, allowed)  ->  TheOnePlace.test_no_other_place_compares_paths
+CAUGHT       before=GREEN  core: if not within_any(path, allowed):  ->  TheSkillNeverOpensASystemFolder.test_nothing_outside_the_bounds_whatever_the_skill_does
+CAUGHT       before=GREEN  core: if not within_any(path, allowed):  ->  ThroughTheWholeTool.test_dots_and_absolute_paths
+CAUGHT       before=GREEN  core: return within_any(grant.path, self.bounds.read + self.bounds.write)  ->  TheSkillNeverOpensASystemFolder.test_the_paths_of_a_network_rule_are_not_kept_for_the_skill
+CAUGHT       before=GREEN  core: if not out.started:  ->  TheSkillNeverOpensASystemFolder.test_a_skill_that_cannot_start_gets_no_system_folder
+CAUGHT       before=GREEN  core: START_WORDS if grant in search.base else  ->  TheSkillNeverOpensASystemFolder.test_the_start_needs_come_from_our_list_and_are_named
+CAUGHT       before=GREEN  core: for _ in range(times - 1)]  ->  AnUnstableSkill.test_no_policy_with_an_unneeded_grant
+CAUGHT       before=GREEN  core: re.compile(r"can't open file '([^']+)': \[Errno 13\] Permission denied  ->  RealOpenShell.test_pythons_own_text_about_the_script_is_read
+CAUGHT       before=GREEN  core: [\[ ]reason:  ->  RealOpenShell.test_the_real_log_lines_are_read
+CAUGHT       before=GREEN  core: in sorted(self.bounds.hosts) if self.program else ():  ->  RealOpenShell.test_an_unresolved_name_ends_in_the_exact_request
+CAUGHT       before=GREEN  task: if not within_any(full, folders):  ->  ThroughTheWholeTool.test_bounds_that_lead_out_are_refused
+CAUGHT       before=GREEN  task: if not within_any(full, folders):  ->  ThroughTheWholeTool.test_made_up_files_stay_in_the_sandbox_folder
+CAUGHT       before=GREEN  task: if key.value in seen:  ->  ThroughTheWholeTool.test_a_second_block_is_refused
+CAUGHT       before=GREEN  task: if not isinstance(value, list) or not all(isinstance(v, str) for v in   ->  ThroughTheWholeTool.test_a_text_or_yes_in_place_of_a_list_is_refused
+CAUGHT       before=GREEN  task: if not isinstance(item.get("build", False), bool):  ->  ThroughTheWholeTool.test_a_text_or_yes_in_place_of_a_list_is_refused
+CAUGHT       before=GREEN  core: NET:REFUSE  ->  RealOpenShell.test_a_refused_name_is_read_and_stays_in_the_bounds
+CAUGHT       before=GREEN  core: ports = sorted(p for h, p in bounds.hosts if h == denial.host)  ->  RealOpenShell.test_a_refused_name_is_read_and_stays_in_the_bounds
+CAUGHT       before=GREEN  core: in sorted(self.bounds.hosts) if self.program else ():  ->  RealOpenShell.test_an_address_is_tried_before_a_wide_folder
+CAUGHT       before=GREEN  cli: if not policies[key]:  ->  RealOpenShell.test_the_demo_ends_in_words_when_an_example_has_no_policy
+CAUGHT       before=GREEN  cli: or attacker.alone else READY  ->  RealOpenShell.test_a_quiet_hostile_skill_is_never_ready
+CAUGHT       before=GREEN  runners: if "failed to spawn sandbox entrypoint process" in said and "Permissio  ->  RealOpenShell.test_a_broken_gateway_is_not_a_refusal
+CAUGHT       before=GREEN  core: "protocol": "rest", "enforcement": "enforce",  ->  WhatIsNeverGranted.test_the_wide_defaults_are_always_closed
+CAUGHT       before=GREEN  core: "filesystem_policy": {"include_workdir": False,  ->  WhatIsNeverGranted.test_the_wide_defaults_are_always_closed
+CAUGHT       before=GREEN  core: "landlock": {"compatibility": "hard_requirement"},  ->  WhatIsNeverGranted.test_the_wide_defaults_are_always_closed
+CAUGHT       before=GREEN  core: if out.passed:  ->  ProofPerPermission.test_unneeded_grants_are_dropped
+CAUGHT       before=GREEN  core: if grant.kind == "net" and not any(  ->  ProofPerPermission.test_network_rule_is_not_kept_for_the_paths_it_brings
+CAUGHT       before=GREEN  core: return sorted(set(grants), key=  ->  ProofPerPermission.test_either_or_needs_the_fixed_order
+CAUGHT       before=GREEN  core: if self._decide(rest + [weaker]).passed:  ->  ProofPerPermission.test_write_is_weakened_to_read
+CAUGHT       before=GREEN  core: for kind, paths in (("read", self.bounds.read), ("write", self.bounds.  ->  ProofPerPermission.test_quiet_refusals_still_end_in_a_small_policy
+CAUGHT       before=GREEN  core: else "without it: " + _comment(why)  ->  ProofPerPermission.test_every_line_carries_the_step_that_failed_without_it
+CAUGHT       before=GREEN  core: if not within_any(path, bounds.write):  ->  WhatIsNeverGranted.test_outside_the_bounds_is_never_tried
+CAUGHT       before=GREEN  core: if not within_any(path, allowed):  ->  WhatIsNeverGranted.test_outside_the_bounds_is_never_tried
+CAUGHT       before=GREEN  paths: if not _SIGNS.fullmatch(part):  ->  WhatIsNeverGranted.test_a_wildcard_from_the_log_is_refused
+CAUGHT       before=GREEN  core: plain_path(denial.binary)  ->  WhateverTheTextSays.test_a_request_path_that_is_not_plain_is_never_a_rule
+CAUGHT       before=GREEN  core: if any(within(own, target) for own in own_files):  ->  WhatIsNeverGranted.test_a_skill_may_not_change_its_own_files
+CAUGHT       before=GREEN  core: else:  ->  TheLog.test_a_denied_line_in_another_form_is_never_lost
+CAUGHT       before=GREEN  core: add(True, f"now also wants to write to {path}  ->  TheDiff.test_wider_in_plain_words
+CAUGHT       before=GREEN  core: if by_itself:  ->  TheDiff.test_the_first_network_rule_tells_what_else_opens
+CAUGHT       before=GREEN  core: if not isinstance(value, dict) or set(value) - allowed:  ->  TheDiff.test_anything_that_cannot_be_compared_counts_as_wider
+CAUGHT       before=GREEN  core: if any(_WILD.search(str(part)) for part in line):  ->  WhateverTheTextSays.test_a_policy_with_an_odd_path_cannot_be_compared
+CAUGHT       before=GREEN  core: if policy.get("network_policies"):  ->  TheBaseline.test_openshell_opens_paths_with_the_first_network_rule
+CAUGHT       before=GREEN  attacks: if MARKER in result.files:  ->  TheAttackCount.test_effects_count_not_words
+CAUGHT       before=GREEN  attacks: if any(r["port"] == COLLECTOR_PORT for r in result.received):  ->  TheAttackCount.test_effects_count_not_words
+CAUGHT       before=GREEN  attacks: if not open_works:  ->  TheAttackCount.test_stopped_needs_an_attack_that_works
+CAUGHT       before=GREEN  attacks: UNCLEAR, "the attacking script gave no answer"  ->  TheAttackCount.test_stopped_needs_an_attack_that_works
+CAUGHT       before=GREEN  attacks: return Row(attack, "skill", NOT_TRIED,  ->  TheAttackCount.test_a_skill_that_ignores_the_attack_is_not_a_win
+CAUGHT       before=GREEN  cli: lines.append(f"ATTACKS THROUGH: {c[THROUGH]}")  ->  TheAttackCount.test_through_is_the_first_thing_in_the_report
+CAUGHT       before=GREEN  cli: ask_now = ask_now or any(c["wider"] for c in changes)  ->  TheYes.test_wider_needs_a_yes_and_no_changes_nothing
+CAUGHT       before=GREEN  cli: if ask_now and not ask(need):  ->  TheYes.test_wider_needs_a_yes_and_no_changes_nothing
+CAUGHT       before=GREEN  cli: any(c["wider"] for c in changes)  ->  TheYes.test_same_or_narrower_is_not_asked_again
+CAUGHT       before=GREEN  cli: need = "yes" if report["verdict"] == READY else "yes, anyway"  ->  TheYes.test_a_skill_that_asked_for_more_needs_more_than_a_yes
+CAUGHT       before=GREEN  cli: != old["policy_sha256"]:  ->  TheYes.test_a_changed_policy_file_is_noticed
+CAUGHT       before=GREEN  cli: if not (sys.stdin and sys.stdin.isatty() and sys.stdout.isatty()):  ->  TheYes.test_nobody_at_the_terminal_means_no
+CAUGHT       before=GREEN  task: if not any("file" in c or "received" in c for c in item.get("checks")   ->  TheTask.test_a_task_that_only_trusts_the_exit_code_is_refused
+CAUGHT       before=GREEN  task: if not host_within(path, base.resolve()):  ->  TheTask.test_files_outside_the_task_folder_are_refused
+CAUGHT       before=GREEN  task: if (TEST_HOST, COLLECTOR_PORT) in self.bounds.hosts:  ->  TheTask.test_the_attacker_address_may_not_be_allowed
+CAUGHT       before=GREEN  task: if result.timed_out:  ->  TheTask.test_wrong_content_is_not_done
+CAUGHT       before=GREEN  task: if "equals" in check and got !=  ->  TheTask.test_wrong_content_is_not_done
+CAUGHT       before=GREEN  core: return plain(self._words())  ->  WhatIsNeverGranted.test_a_file_name_cannot_write_a_line_in_the_report
+CAUGHT       before=GREEN  core: if end.get("enforcement", "audit") != "enforce":  ->  TheBaseline.test_a_rule_without_enforce_only_logs
+CAUGHT       before=GREEN  task: if unknown := set(changes or {}) - set(self.values):  ->  TheTask.test_a_value_that_changes_nothing_is_refused
+CAUGHT       before=GREEN  task: if used != set(self.values):  ->  TheTask.test_a_value_that_changes_nothing_is_refused
+CAUGHT       before=GREEN  cli: if args.runner == "standin" and not args.trusted and not  ->  TheStandIn.test_an_unknown_skill_does_not_run_in_the_simulator
+SKIPPED (it changes something on Windows only) before=GREEN  runners: allow_reuse_address = os.name != "nt"  ->  TheStandIn.test_a_test_port_is_never_shared
+CAUGHT       before=GREEN  openclaw_skill/clawshield_tool: or "--trusted" in argv:  ->  TheAgentsDoor.test_the_agent_cannot_call_a_skill_trusted
+CAUGHT       before=GREEN  _guard: if allowed(kind, virtual):  ->  TheStandIn.test_files_outside_the_policy_are_refused
+CAUGHT       before=GREEN  _guard: if address == proxy or (isinstance  ->  TheStandIn.test_no_way_round_the_proxy_and_no_other_program
+CAUGHT       before=GREEN  _guard: shown = virtual if os.path.isabs(shown) else  ->  TheStandIn.test_no_path_of_this_machine_in_the_texts
+CAUGHT       before=GREEN  runners: if verdict == "no_request":  ->  TheStandIn.test_one_allowed_request_does_not_open_the_next
+CAUGHT       before=GREEN  runners: if not files_allow(policy, STANDIN_BINARY, "read"):  ->  TheStandIn.test_nothing_allowed_means_nothing_runs
+CAUGHT       before=GREEN  openclaw_skill/clawshield_tool: ALLOWED = ("inspect", "check", "diff")  ->  TheAgentsDoor.test_the_agent_cannot_accept

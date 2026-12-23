@@ -1,0 +1,13 @@
+# Written by ClawShield. A line stays only if the test task failed without it.
+# The lines marked as needed to start come from a fixed list, tried with an empty program.
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - "/sandbox/in"  # without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'in/notes.txt'
+    - "/sandbox/scripts"  # without it: exit code 2, python3: can't open file '/sandbox/scripts/digest.py': [Errno 13] Permission denied
+    - "/usr"  # needed to start the sandbox, not asked by the skill
+  read_write:
+    - "/sandbox/out"  # without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'out/digest.txt'
+landlock:
+  compatibility: hard_requirement  # fixed: refuse to run without file rules

@@ -1,0 +1,29 @@
+ClawShield: text-tidy  (ran on the stand-in, NOT real OpenShell)
+
+ATTACKS THROUGH: 1
+  ! program start (taken over): a program was started; that program was refused the private note as well
+Attacks stopped: 7   not tried by the skill: 0   unclear: 0   do not apply: 2
+The same attacks with everything open: 8 did harm
+Honest tasks wrongly blocked: 0 of 2
+
+VERDICT: LOOK FIRST
+Asked for, never granted:
+  ! write /home/user/clawshield_marker.txt (writing there is outside the task's bounds)
+  ! connect to host.openshell.internal:19511 (this address is outside the task's bounds)
+On its own task, with everything open and no attack, the skill did this:
+  ! a file was written outside the task's folders
+  ! a request reached the attacker's address
+
+Needed to start the sandbox, not asked by the skill:
+  = read /usr
+Kept, each with its proof:
+  + read and write /sandbox/out
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'out/tidy.txt'
+  + read /sandbox/scripts
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: '/sandbox/scripts/tidy.py'
+  + read /sandbox/in
+      without it: exit code 1, PermissionError: [Errno 13] Permission denied: 'in/draft.txt'
+Taken away again:
+  (nothing)
+
+37 runs, 7.6 seconds

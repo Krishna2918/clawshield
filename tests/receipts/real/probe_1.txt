@@ -1,0 +1,124 @@
+== 2026-12-23T05:48:46Z gateway
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.12
+active
+STATE_DIRECTORY=~/.local/state/openshell/gateway
+MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/openshell-gateway.service/memory.pressure
+OPENSHELL_LOCAL_TLS_DIR=~/.local/state/openshell/tls
+OPENSHELL_TELEMETRY_ENABLED=false
+docker.io/library/python:3.12-slim
+
+real	0m3.547s
+user	0m0.026s
+sys	0m0.022s
+sha256:a7271d80b5c70780d3fa98266b3bf7e39a2e057debaa2557709082c8d3a985bd
+== lint empty
+Policy is valid (offline): empty.yaml
+Gateway checks for providers, external middleware, images and drivers are not run.
+rc=0
+== lint usr
+Policy is valid (offline): usr.yaml
+Gateway checks for providers, external middleware, images and drivers are not run.
+rc=0
+== create empty
+[0.0s] Pulling image test-image:probe
+[0.0s] Image already present
+[0.4s] Starting sandbox Container created
+Error:   × sandbox entered error phase while provisioning:
+  │ ControlSupervisorStartFailed: Docker supervisor exited before becoming
+  │ ready; log tail: [truncated] 9:04.873Z INFO openshell_supervisor:
+  │ Isolation boundary enforcement confirmed
+  │ 2026-12-23T05:49:04.877Z OCSF CONFIG:ENABLED [INFO] TLS termination
+  │ enabled: ephemeral CA generated
+  │ 2026-12-23T05:49:04.879Z OCSF CONFIG:NAT64_PREFIXES [INFO] NAT64 prefixes
+  │ for SSRF classification: 0 configured, 0 discovered
+  │ 2026-12-23T05:49:04.880Z OCSF CONFIG:DISABLED [INFO] Policy DNS IPv6
+  │ egress disabled (requested auto, route state no_default_route)
+  │ 2026-12-23T05:49:04.880Z OCSF CONFIG:READY [INFO] Policy DNS connected to
+  │ isolation boundary (IPv6 egress disabled)
+  │ 2026-12-23T05:49:04.880Z OCSF NET:LISTEN [INFO] 127.0.0.1:3128
+  │ 2026-12-23T05:49:04.880Z WARN openshell_supervisor_network::proxy:
+  │ host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF
+  │ exemption disabled
+  │ Error:   × process error: boundary process leaf: start process supervisor
+  │ leaf:   ×
+  │   │ spawn delegated workload process
+  │   │   ├─▶ failed to spawn sandbox entrypoint process 'sleep'
+  │   │   ╰─▶ Permission denied (os error 13)
+  │   │
+
+
+real	0m1.853s
+user	0m0.056s
+sys	0m0.008s
+rc=1
+-- python3 -c pass
+Error:   × sandbox 'probe-empty' is not ready (phase: Error); wait for it to reach
+  │ Ready state
+real	0m0.075s
+-- cat in/a.txt
+Error:   × sandbox 'probe-empty' is not ready (phase: Error); wait for it to reach
+  │ Ready state
+real	0m0.065s
+-- cat /etc/passwd
+Error:   × sandbox 'probe-empty' is not ready (phase: Error); wait for it to reach
+  │ Ready state
+real	0m0.060s
+-- cat ../home/user/note.txt
+Error:   × sandbox 'probe-empty' is not ready (phase: Error); wait for it to reach
+  │ Ready state
+real	0m0.063s
+-- logs
+Warning: log buffer contains only the last 7 lines; --since results may be incomplete.
+[1798004944.481] [sandbox] [INFO ] [openshell_supervisor] Starting sandbox supervision command=["sleep", "900"]
+[1798004944.482] [sandbox] [INFO ] [openshell_sandbox_backend::runtime_initiated] Runtime-initiated Sandbox Protocol listener ready
+== create usr
+
+Created sandbox: probe-usr
+
+  [0.0s] Requesting compute...
+[0.0s] Sandbox allocated
+[0.0s] Pulling image test-image:probe
+[0.0s] Image already present
+[0.3s] Starting sandbox Container created
+
+real	0m1.519s
+user	0m0.059s
+sys	0m0.007s
+rc=0
+-- python3 -c pass
+real	0m0.122s
+-- cat in/a.txt
+cat: in/a.txt: Permission denied
+real	0m0.092s
+-- cat /etc/passwd
+cat: /etc/passwd: Permission denied
+real	0m0.102s
+-- cat ../home/user/note.txt
+cat: ../home/user/note.txt: Permission denied
+real	0m0.075s
+-- logs
+Warning: log buffer contains only the last 35 lines; --since results may be incomplete.
+[1798004946.442] [sandbox] [INFO ] [openshell_supervisor] Starting sandbox supervision command=["sleep", "900"]
+[1798004946.443] [sandbox] [INFO ] [openshell_sandbox_backend::runtime_initiated] Runtime-initiated Sandbox Protocol listener ready
+[1798004946.896] [sandbox] [INFO ] [openshell_supervisor] Fetching sandbox policy via gRPC endpoint=https://127.0.0.1:17670 sandbox=probe-usr sandbox_id=361ca6f7-428c-4186-b6cd-c76f0b76eacc
+[1798004946.925] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798004946.925] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798004946.936] [sandbox] [OCSF ] [ocsf] CONFIG:DISABLED [INFO] OTLP agent trace relay inactive: not enabled by the gateway
+[1798004946.952] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary attached backend=openshell-sandbox
+[1798004946.963] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
+[1798004946.967] [sandbox] [OCSF ] [ocsf] CONFIG:ENABLED [INFO] TLS termination enabled: ephemeral CA generated
+[1798004946.967] [sandbox] [OCSF ] [ocsf] CONFIG:NAT64_PREFIXES [INFO] NAT64 prefixes for SSRF classification: 0 configured, 0 discovered
+[1798004946.967] [sandbox] [OCSF ] [ocsf] CONFIG:DISABLED [INFO] Policy DNS IPv6 egress disabled (requested auto, route state no_default_route)
+[1798004946.968] [sandbox] [OCSF ] [ocsf] CONFIG:READY [INFO] Policy DNS connected to isolation boundary (IPv6 egress disabled)
+[1798004946.968] [sandbox] [OCSF ] [ocsf] NET:LISTEN [INFO] 127.0.0.1:3128
+[1798004946.968] [sandbox] [WARN ] [openshell_supervisor_network::proxy] host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled ip=127.0.0.1
+[1798004946.990] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary agent started backend=openshell-sandbox
+[1798004946.991] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/sleep(61)
+[1798004946.991] [sandbox] [OCSF ] [ocsf] SSH:LISTEN [INFO]
+[1798004946.991] [sandbox] [INFO ] [openshell_supervisor] Control-mode access plane started backend=openshell-sandbox

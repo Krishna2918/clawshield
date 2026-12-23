@@ -1,0 +1,9 @@
+== usr: filesystem_policy: {include_workdir: false, read_only: [/usr], read_write: []}
+[Errno -3] Temporary failure in name resolution
+lines:
+(none)
+== usretc: filesystem_policy: {include_workdir: false, read_only: [/usr, /etc], read_write: []}
+[Errno -3] Temporary failure in name resolution
+lines:
+[1798010854.185] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED host.openshell.internal [reason:policy_dns_ineligible]
+[1798010854.197] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED host.openshell.internal [reason:policy_dns_ineligible]

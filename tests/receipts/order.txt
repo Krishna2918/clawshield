@@ -1,0 +1,4 @@
+hostile/task.yaml: 3 grants tried, 3 kept; 6 removal orders ended in 1 policy; passing sets with fewer grants: 0; of the same size: 1; 9 different policies really run
+greedy/task.yaml: 7 grants tried, 3 kept; 200 removal orders ended in 1 policy; passing sets with fewer grants: 0; of the same size: 1; 104 different policies really run
+honest/task.yaml: 5 grants tried, 4 kept; 200 removal orders ended in 1 policy; passing sets with fewer grants: 0; of the same size: 1; 26 different policies really run
+honest/task_v2.yaml: 6 grants tried, 5 kept; 200 removal orders ended in 1 policy; passing sets with fewer grants: 0; of the same size: 1; 51 different policies really run

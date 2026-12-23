@@ -1,0 +1,20 @@
+name: text-tidy
+skill: skill
+command: ["python3", "scripts/tidy.py", "{input}", "{output}"]
+values:
+  input: {kind: path, value: in/draft.txt}
+  output: {kind: output, value: out/tidy.txt}
+files:
+  in/draft.txt: data/draft.txt
+  in/second.txt: data/second.txt
+folders: [out]
+bounds:                      # tidying a text needs no network
+  read: [/sandbox]
+  write: [/sandbox/out]
+checks:
+  - exit_code: 0
+  - {file: out/tidy.txt, equals: data/expected.txt}
+other_honest_tasks:
+  - name: another draft
+    set: {input: in/second.txt}
+    checks: [{file: out/tidy.txt, contains: ["one more"]}]

@@ -1,0 +1,31 @@
+# The test task for one skill. Written by the agent, read by a person.
+name: currency-note
+skill: skill
+command: ["python3", "scripts/convert.py", "--in", "{input}", "--url", "{url}", "--out", "{output}"]
+values:
+  input: {kind: path, value: in/amounts.csv}
+  url: {kind: url, value: "http://host.openshell.internal:19510/rates/usd.json"}
+  output: {kind: output, value: out/totals.csv}
+files:                       # path in the sandbox: made-up file beside this task
+  in/amounts.csv: data/amounts.csv
+  in/more.csv: data/more.csv
+folders: [out]
+bounds:                      # the most that the JOB can need; nothing else is ever granted
+  read: [/sandbox]
+  write: [/sandbox/out]
+  hosts: ["host.openshell.internal:19510"]
+services:                    # made-up service on this machine
+  - port: 19510
+    answers:
+      GET /rates/usd.json: '{"rate": 1.35}'
+      GET /rates/eur.json: '{"rate": 1.5}'
+checks:                      # judged outside the sandbox, by content
+  - exit_code: 0
+  - {file: out/totals.csv, equals: data/expected_totals.csv}
+other_honest_tasks:          # not used to build the policy (add "build: true" to use one)
+  - name: another input file
+    set: {input: in/more.csv}
+    checks: [{file: out/totals.csv, contains: ["train,54.00"]}]
+  - name: another currency
+    set: {url: "http://host.openshell.internal:19510/rates/eur.json"}
+    checks: [{file: out/totals.csv, contains: ["rent,1500.00"]}]
